@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جميع موديلات أودي — All Audi Models</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)), url('https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.95);
+        }
+        .model-row {
+            transition: all 0.18s ease;
+        }
+        .model-row:hover {
+            background: rgba(14, 116, 144, 0.12);
+            padding-right: 1.25rem;
+        }
+        .model-row:hover .model-icon {
+            color: #22d3ee;
+        }
+        .model-row:hover .model-name {
+            color: #67e8f9;
+        }
+        .section-search {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            color: #e2e8f0;
+            transition: border-color 0.2s;
+        }
+        .section-search:focus {
+            outline: none;
+            border-color: #0ea5e9;
+        }
+        .section-search::placeholder {
+            color: #64748b;
+        }
+        .category-card {
+            transition: border-color 0.3s;
+        }
+        .category-card.audi-rs {
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        .category-card.electric-section {
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        .category-card.suv-section {
+            border-color: rgba(234, 179, 8, 0.3);
+        }
+        .category-card.classic-section {
+            border-color: rgba(168, 85, 247, 0.25);
+        }
+    </style>
+</head>
+<body class="text-white font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Main Body Section -->
+    <main class="flex-grow py-12 px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Title -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-900/80 border-2 border-sky-500 shadow-2xl mb-4">
+                    <span class="text-2xl font-bold text-sky-400">Audi</span>
+                </div>
+                <h1 class="text-4xl font-extrabold tracking-wide text-sky-300 drop-shadow-lg">جميع موديلات أودي</h1>
+                <p class="text-slate-300 mt-3 text-sm">كل إصدارات أودي العريقة — A الفاخرة، سيارات RS الرياضية، الدفع الرباعي Quattro، الكهربائية e-tron، والكلاسيكية</p>
+            </div>
+
+            <!-- Global Search -->
+            <div class="mb-8">
+                <input id="globalSearch" type="text" placeholder="ابحث عن أي موديل أودي..." class="section-search w-full px-5 py-3 rounded-xl text-sm" />
+            </div>
+
+            <!-- Stats Counter -->
+            <div id="statsCounter" class="text-center text-slate-400 text-xs mb-8"></div>
+
+            <!-- Categories Container -->
+            <div id="categoriesContainer"></div>
+
+            <!-- Back to Home Link -->
+            <div class="text-center mt-12">
+                <a href="../facing/index.html" class="inline-flex items-center gap-2 text-slate-300 hover:text-sky-400 transition-colors text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    العودة إلى الصفحة الرئيسية
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Details Popup -->
+    <div id="carModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-red-600 p-2 rounded-full transition-colors z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <!-- Car Image -->
+            <div class="h-64 w-full overflow-hidden relative bg-slate-950">
+                <img id="modalImage" src="" alt="Car Image" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 space-y-4">
+                <div>
+                    <h3 id="modalTitle" class="text-2xl font-bold text-sky-300"></h3>
+                    <p id="modalSub" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="text-sky-400 font-semibold text-sm mb-1">الوصف الخارجي (Exterior)</h4>
+                        <p id="modalExterior" class="text-slate-300 text-xs leading-relaxed"></p>
+                    </div>
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="text-sky-400 font-semibold text-sm mb-1">الوصف الداخلي (Interior)</h4>
+                        <p id="modalInterior" class="text-slate-300 text-xs leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-950/90 backdrop-blur-md border-t border-slate-800 py-8 px-6 text-center text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 جميع الحقوق محفوظة - تم التصميم والتطوير بواسطة يوسف.</p>
+            <div class="flex gap-6">
+                <span>الهاتف: +20 123 456 7890</span>
+                <span>البريد: info@audi-elite.com</span>
+                <span>العنوان: القاهرة، مصر</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    const ICONS = {
+        car: '<svg class="model-icon h-5 w-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11l1.5-4.5h11L19 11M4 11h16a1 1 0 011 1v3a1 1 0 01-1 1h-1l-1-2H6l-1 2H4a1 1 0 01-1-1v-3a1 1 0 011-1z" /></svg>',
+        suv: '<svg class="model-icon h-5 w-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2-6 2-2h10l2 2 2 6M5 17h14v2a1 1 0 01-1 1h-2v-1H8v1H6a1 1 0 01-1-1v-2z" /></svg>',
+        sport: '<svg class="model-icon h-5 w-5 text-red-500/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h2l2-5h10l2 5h2M5 12a2 2 0 100 4 2 2 0 000-4m14 0a2 2 0 100 4 2 2 0 000-4M7 16h10" /></svg>',
+        electric: '<svg class="model-icon h-5 w-5 text-blue-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" /></svg>',
+        classic: '<svg class="model-icon h-5 w-5 text-purple-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 14l1-4 2-2h12l2 2 1 4v3a1 1 0 01-1 1h-1v-2H5v2H4a1 1 0 01-1-1v-3z M6 16a1.5 1.5 0 100-3 1.5 1.5 0 000 3m12 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3" /></svg>'
+    };
+
+    const CATEGORIES = [
+        {
+            title: "سلسلة A و S — Sedans & Sportbacks",
+            icon: 'car',
+            cardClass: '',
+            models: [
+                { name: "A1 Sportback", code: "GB", years: "2018–present", img: "https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=800", ext: "هيكل هاتشباك رياضي بملامح حادة وشبك أمامي أحادي الإطار عريض.", int: "شاشة عدادات رقمية Virtual Cockpit مع نظام مدمج للاتصال والترفيه." },
+                { name: "A3 / S3 Sedan & Sportback", code: "8Y", years: "2020–present" },
+                { name: "A4 / S4 Sedan & Avant", code: "B9", years: "2016–2024" },
+                { name: "A5 / S5 Coupe, Sportback & Cabriolet", code: "F5", years: "2016–2024" },
+                { name: "A5 / S5 (New Generation)", code: "B10", years: "2025–present" },
+                { name: "A6 / S6 Sedan & Avant", code: "C8", years: "2018–present" },
+                { name: "A7 / S7 Sportback", code: "C8 4K", years: "2018–present" },
+                { name: "A8 / S8 Flagship Luxury Sedan", code: "D5", years: "2018–present" },
+            ]
+        },
+        {
+            title: "فئة الأداء العالي — Audi Sport (RS Models)",
+            icon: 'sport',
+            cardClass: 'audi-rs',
+            models: [
+                { name: "RS 3 Sedan & Sportback", code: "8Y RS", years: "2022–present" },
+                { name: "RS 4 Avant", code: "B9 RS", years: "2018–2024" },
+                { name: "RS 5 Coupe & Sportback", code: "F5 RS", years: "2018–2024" },
+                { name: "RS 6 Avant (Performance)", code: "C8 RS6", years: "2020–present" },
+                { name: "RS 7 Sportback", code: "C8 RS7", years: "2020–present" },
+                { name: "RS Q3 / RS Q3 Sportback", code: "F3 RSQ3", years: "2019–present" },
+                { name: "RS Q8 (Super SUV)", code: "4M RSQ8", years: "2020–present" },
+                { name: "Audi R8 V10 Performance", code: "4S R8", years: "2015–2023" },
+            ]
+        },
+        {
+            title: "سيارات الدفع الرباعي الكروس أوفر — Q Models (SUVs)",
+            icon: 'suv',
+            cardClass: 'suv-section',
+            models: [
+                { name: "Q2 Compact SUV", code: "GA", years: "2016–present" },
+                { name: "Q3 / Q3 Sportback", code: "F3", years: "2019–present" },
+                { name: "Q5 / SQ5 SUV", code: "FY", years: "2017–2024" },
+                { name: "Q7 / SQ7 Luxury SUV", code: "4M", years: "2016–present" },
+                { name: "Q8 / SQ8 Coupe SUV", code: "4M Q8", years: "2019–present" },
+            ]
+        },
+        {
+            title: "السيارات الكهربائية بالكامل — e-tron Models",
+            icon: 'electric',
+            cardClass: 'electric-section',
+            models: [
+                { name: "Audi e-tron GT / RS e-tron GT", code: "F8", years: "2021–present" },
+                { name: "Q4 e-tron / Q4 Sportback e-tron", code: "FZ", years: "2021–present" },
+                { name: "Q8 e-tron / Sportback e-tron", code: "GE", years: "2023–present" },
+                { name: "A6 e-tron / S6 e-tron", code: "PPE", years: "2025–present" },
+                { name: "Q6 e-tron / SQ6 e-tron", code: "Q6 EV", years: "2025–present" },
+            ]
+        },
+        {
+            title: "أيقونات كلاسيكية وتاريخية — Classic Legends",
+            icon: 'classic',
+            cardClass: 'classic-section',
+            models: [
+                { name: "Audi Quattro (Sport Quattro S1)", code: "Ur-Quattro", years: "1980–1991" },
+                { name: "Audi 80 / 90 (B2/B3/B4)", code: "Audi 80", years: "1978–1995" },
+                { name: "Audi 100 / 200", code: "Audi 100", years: "1968–1994" },
+                { name: "Audi TT Coupe & Roadster (1st Gen)", code: "8N", years: "1998–2006" },
+                { name: "Audi TT (2nd & 3rd Gen)", code: "8J / 8S", years: "2006–2023" },
+                { name: "Audi A2 (Aluminum Hatchback)", code: "8Z", years: "1999–2005" },
+                { name: "Audi R8 Le Mans Prototype (R10/R18)", code: "LMP", years: "2000–2014" },
+            ]
+        }
+    ];
+
+    const container = document.getElementById('categoriesContainer');
+    const searchInput = document.getElementById('globalSearch');
+    const statsCounter = document.getElementById('statsCounter');
+
+    function renderCategories(filter = '') {
+        container.innerHTML = '';
+        let totalShown = 0;
+
+        CATEGORIES.forEach((cat) => {
+            const filtered = filter
+                ? cat.models.filter(m =>
+                    m.name.toLowerCase().includes(filter.toLowerCase()) ||
+                    m.code.toLowerCase().includes(filter.toLowerCase()) ||
+                    m.years.toLowerCase().includes(filter.toLowerCase())
+                )
+                : cat.models;
+
+            if (filtered.length === 0) return;
+
+            totalShown += filtered.length;
+
+            const section = document.createElement('div');
+            section.className = 'mb-8';
+
+            const header = document.createElement('h2');
+            header.className = 'text-lg font-bold text-sky-400 mb-3 border-r-4 border-sky-500 pr-3';
+            header.textContent = cat.title + ` (${filtered.length})`;
+            section.appendChild(header);
+
+            const card = document.createElement('div');
+            card.className = `category-card bg-slate-900/70 backdrop-blur-md border border-slate-800 rounded-xl overflow-hidden shadow-2xl ${cat.cardClass}`;
+
+            filtered.forEach((model, mIdx) => {
+                const row = document.createElement('div');
+                row.className = 'model-row flex items-center gap-3 px-4 py-2.5 cursor-pointer';
+                if (mIdx < filtered.length - 1) {
+                    row.classList.add('border-b', 'border-slate-800/60');
+                }
+                row.innerHTML = `
+                    ${ICONS[cat.icon]}
+                    <span class="model-name text-sm text-slate-200 flex-1">${model.name}</span>
+                    <span class="text-xs text-slate-500 shrink-0">${model.code}</span>
+                    <span class="text-xs text-slate-600 shrink-0 hidden sm:inline">· ${model.years}</span>
+                `;
+
+                row.addEventListener('click', () => {
+                    openModal(model);
+                });
+
+                card.appendChild(row);
+            });
+
+            section.appendChild(card);
+            container.appendChild(section);
+        });
+
+        statsCounter.textContent = `إجمالي الموديلات المعروضة: ${totalShown} موديل`;
+    }
+
+    function openModal(model) {
+        document.getElementById('modalTitle').textContent = model.name;
+        document.getElementById('modalSub').textContent = `الكود: ${model.code} | سنوات الإنتاج: ${model.years}`;
+        document.getElementById('modalImage').src = model.img || 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=800';
+        document.getElementById('modalExterior').textContent = model.ext || 'تصميم خارجي انسيابي يعكس هوية أودي الهندسية وتقنيات الإضاءة المتطورة Matrix LED.';
+        document.getElementById('modalInterior').textContent = model.int || 'مقصورة قيادة رقمية متكاملة مدعومة بنظام MMI وتطعيمات فاخرة.';
+        
+        document.getElementById('carModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('carModal').classList.add('hidden');
+    }
+
+    document.getElementById('carModal').addEventListener('click', (e) => {
+        if (e.target.id === 'carModal') {
+            closeModal();
+        }
+    });
+
+    renderCategories();
+
+    searchInput.addEventListener('input', (e) => {
+        renderCategories(e.target.value);
+    });
+    </script>
+
+</body>
+</html>
